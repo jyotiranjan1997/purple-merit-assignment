@@ -1,24 +1,195 @@
-# Logs
-logs
-*.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-lerna-debug.log*
+<div align="center">
 
-node_modules
-dist
-dist-ssr
-*.local
+# 🎨 Creators.app
 
-# Editor directories and files
-.vscode/*
-!.vscode/extensions.json
-.idea
-.DS_Store
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
+**A creator onboarding and bookings dashboard, built pixel-by-pixel from a Figma design in plain React.**
+
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-purple--merit--assign--1.netlify.app-5b3df5?style=for-the-badge&logo=netlify&logoColor=white)](https://purple-merit-assign-1.netlify.app/)
+
+![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black)
+![Vite](https://img.shields.io/badge/Vite-8-646CFF?style=flat-square&logo=vite&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-ES2023-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
+![CSS](https://img.shields.io/badge/CSS-Variables-1572B6?style=flat-square&logo=css3&logoColor=white)
+![Netlify](https://img.shields.io/badge/Deployed%20on-Netlify-00C7B7?style=flat-square&logo=netlify&logoColor=white)
+
+[Live Demo](https://purple-merit-assign-1.netlify.app/) · [Features](#-features) · [Screenshots](#-screenshots) · [Run Locally](#-getting-started) · [Project Structure](#-project-structure)
+
+<img src="docs/screenshots/website-theme.png" alt="Creators.app website builder with purple theme" width="90%" />
+
+</div>
+
+---
+
+## 📌 About
+
+Creators.app is a front-end assignment for **Purple Merit**: turn a Figma file covering **Creator Registration & Login** and a **Bookings dashboard** into a working web app.
+
+The goal was to keep the code **simple and readable**. There is no router, no state library and no UI kit. Just React, Vite and one CSS file. Everything works end to end in the browser, and accounts are saved in `localStorage`, so you can sign up, log out and come back.
+
+## 🔑 Try it in 10 seconds
+
+Open the **[live demo](https://purple-merit-assign-1.netlify.app/)** and use:
+
+| | |
+| --- | --- |
+| **Email** | `aanya@example.com` |
+| **Password** | `password123` |
+| **Verification code (OTP)** | `123456` (email and mobile) |
+
+Or click **Join as Creator** to make your own account. No real email or SMS is sent.
+
+## ✨ Features
+
+### 🔐 Registration & Login
+- Landing page with **Sign In** and **Join as Creator**; the auth card opens over a blurred background
+- Sign up with **email** or a **10-digit mobile number**
+- Smart email step: a known email asks for the password, a new one asks you to create one
+- 6-digit **OTP verification** screen
+- **Forgot password** → "Check your inbox" flow
+- Inline validation on every field
+
+### 👤 Profile setup
+- First name, last name, photo and username are all **required**
+- **Photo cropper** before upload
+- **Live username check**: 3–20 characters, lowercase letters, numbers, `.` or `_`, and unique across all saved accounts
+
+### 🎨 Website builder & app-wide theming
+- "Here's your website" preview shows your real name, photo and `creators.app/username` link
+- Pick a **colour** (Charcoal, Purple, Orange, Red) and a **font** (Inter, Geist, Figtree, DM Sans, Urbanist)
+- The theme **repaints the whole app instantly** through CSS variables (`--accent`, `--font`): buttons, tabs, badges, calendar and type
+- Reopen it any time from the site link in the sidebar
+
+### 📅 Bookings dashboard
+- First-time **intro screen** until you set your hours
+- **Accept / Decline** requests, with a decline-reason modal
+- **Details side panel** for each booking
+- Upcoming calls with a ⋯ menu, next call card and shareable booking link
+- **"Your call is coming up"** notification with *Remind me* and *Open lobby*
+
+### 🕒 Availability & pricing
+- Weekly hours editor with add / copy time slots
+- **Unavailable days** calendar
+- Booking rules and a pricing tab
+- Save toast and an **unsaved-changes warning**
+
+### 💾 Persistence
+- Accounts, profile, theme and availability saved in `localStorage`
+- Session survives a page refresh
+
+## 📸 Screenshots
+
+| Landing | Sign in |
+| :---: | :---: |
+| <img src="docs/screenshots/landing.png" width="420" /> | <img src="docs/screenshots/signin.png" width="420" /> |
+| **Complete your profile** | **Crop your photo** |
+| <img src="docs/screenshots/profile.png" width="420" /> | <img src="docs/screenshots/crop.png" width="420" /> |
+| **Bookings (purple theme)** | **Decline a booking** |
+| <img src="docs/screenshots/bookings.png" width="420" /> | <img src="docs/screenshots/decline.png" width="420" /> |
+| **Availability** | **Unavailable days** |
+| <img src="docs/screenshots/availability.png" width="420" /> | <img src="docs/screenshots/unavailable.png" width="420" /> |
+
+## 🛠 Tech Stack
+
+| Area | Choice | Why |
+| --- | --- | --- |
+| UI | **React 19** | Components and hooks (`useState`, `useEffect`) only |
+| Build | **Vite 8** | Fast dev server and production build |
+| Styling | **Plain CSS + CSS variables** | One stylesheet; theming with zero re-renders |
+| Data | **localStorage** | Real sign-up and login without a backend |
+| Lint | **oxlint** | Very fast linting |
+| Hosting | **Netlify** | Static deploy from `dist/` |
+
+## 🚀 Getting Started
+
+**Requirements:** Node.js 20 or newer.
+
+```bash
+# 1. Clone
+git clone https://github.com/<your-username>/<repo-name>.git
+cd <repo-name>
+
+# 2. Install
+npm install
+
+# 3. Start the dev server
+npm run dev
+```
+
+Then open http://localhost:5173.
+
+| Script | What it does |
+| --- | --- |
+| `npm run dev` | Start the dev server |
+| `npm run build` | Build for production into `dist/` |
+| `npm run preview` | Preview the production build |
+| `npm run lint` | Lint with oxlint |
+
+## 📁 Project Structure
+
+```
+src/
+├── App.jsx                  # Decides which screen is shown (tiny state-based "router")
+├── main.jsx                 # Entry point
+├── storage.js               # localStorage helpers: users + session
+├── theme.js                 # Theme colours / fonts + applyTheme()
+├── data.js                  # Sample bookings data
+├── index.css                # All styles, driven by --accent and --font
+├── auth/
+│   ├── AuthFlow.jsx         # Sign in / sign up steps (email, mobile, OTP, reset)
+│   ├── ProfileStep.jsx      # Required profile fields + live username check
+│   └── CropPhotoModal.jsx   # Crop & save profile photo
+├── pages/
+│   ├── Landing.jsx
+│   ├── WebsitePreview.jsx   # "Here's your website" + theme picker
+│   ├── Home.jsx
+│   ├── BookingsIntro.jsx
+│   ├── Bookings.jsx
+│   └── Availability.jsx
+└── components/
+    ├── Sidebar.jsx
+    ├── Modal.jsx
+    ├── Toast.jsx
+    └── CallNotification.jsx
+```
+
+## 🧠 How it works
+
+**Navigation without a router.** `App.jsx` holds a few pieces of state (`user`, `authMode`, `page`, `editingWebsite`) and renders the matching screen. That keeps the whole flow easy to follow in one file.
+
+**Theming in one line.** `applyTheme()` sets two CSS variables on the root element:
+
+```js
+document.documentElement.style.setProperty("--accent", theme.color);
+document.documentElement.style.setProperty("--font", `"${theme.font}", system-ui, sans-serif`);
+```
+
+Every themed element in `index.css` reads `var(--accent)` and `var(--font)`, so the whole app changes at once.
+
+**What's stored**
+
+| localStorage key | Contents |
+| --- | --- |
+| `creators_users` | Every account: email or phone, password, name, username, photo, theme, availability |
+| `creators_session` | The logged-in account id, so a refresh keeps you signed in |
+
+Clear the site data in your browser to start fresh.
+
+## ⚠️ Notes
+
+- This is a **front-end demo**. Passwords sit in `localStorage` and the OTP is fixed at `123456`; a real product would use a backend and proper auth.
+- **Google** and **Apple** sign-in buttons are shown as in the design but disabled, because they need real OAuth apps.
+- Booking data is sample data from `src/data.js`.
+
+## 👤 Author
+
+**Your Name**
+- GitHub: [@your-username](https://github.com/your-username)
+- LinkedIn: [your-profile](https://www.linkedin.com/in/your-profile)
+
+---
+
+<div align="center">
+
+Built for the Purple Merit front-end assignment · ⭐ Star this repo if you found it useful
+
+</div>
